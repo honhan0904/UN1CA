@@ -2,34 +2,31 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 # Device configuration file for Samsung Galaxy Tab S8+ 5G (SM-X806B / gts8p)
-# Scaffold adapted from target/b0q (SM8450) on GoRhanHee-World/UN1CA (seventeen).
-# Lines marked "# VERIFY" must be confirmed against your SM-X806B stock firmware / device.
+# Adapted from target/b0q (SM8450) on GoRhanHee-World/UN1CA (seventeen).
+# Partition sizes verified from GTS8P_EUR_OPENX.pit inside:
+#   SAMFW.COM_SM-X806B_XXV_X806BXXS9EZA3_fac (Android 16 / OS16, latest unlockable bootloader).
+# LCD/MDNIE values verified from stock SM-X806B vendor/etc/floating_feature.xml.
 
 TARGET_NAME="Galaxy Tab S8+ 5G"
 TARGET_CODENAME="gts8p"
 TARGET_ASSERT_MODEL=("SM-X806B")
 TARGET_PLATFORM="sm8450"
 
-# Format: "Model/CSC/IMEI_or_Serial" (needed only if fetching from FUS via `unica download_fw`)
-TARGET_FIRMWARE="SM-X806B/XXV/REPLACE_WITH_IMEI_OR_SERIAL" # VERIFY: set your CSC & IMEI/Serial
+# Base firmware: X806BXXS9EZA3 (XXV, Android 16 / One UI 8)
+# Replace IMEI/Serial only if using `unica download_fw` from FUS.
+TARGET_FIRMWARE="SM-X806B/XXV/REPLACE_WITH_IMEI_OR_SERIAL"
 TARGET_EXTRA_FIRMWARES=()
 
-# VERIFY: match `ro.build.version.sdk` of your stock SM-X806B base firmware
-# (Android 15 / One UI 7 = 35, Android 16 / One UI 8 = 36)
 TARGET_PLATFORM_SDK_VERSION=36
 TARGET_PRODUCT_SHIPPING_API_LEVEL=31
 
-# Dynamic partitions
-# Values below come from gts8wifi LineageOS BoardConfig.mk — VERIFY on SM-X806B via:
-#   adb shell su -c "blockdev --getsize64 /dev/block/by-name/super"
-#   adb shell su -c "blockdev --getsize64 /dev/block/by-name/cache"
-#   adb shell su -c "lpdump /dev/block/by-name/super"
-TARGET_CACHE_PARTITION_SIZE=629145600 # VERIFY
-TARGET_SUPER_PARTITION_SIZE=11140071424 # VERIFY
-TARGET_QTI_DYNAMIC_PARTITIONS_SIZE=11135877120 # VERIFY
-TARGET_SUPER_GROUP_NAME="qti_dynamic_partitions" # VERIFY via lpdump (qti_dynamic_partitions vs samsung_dynamic_partitions)
+# Dynamic partitions (exact byte sizes from GTS8P_EUR_OPENX.pit, 4096-byte UFS blocks)
+TARGET_CACHE_PARTITION_SIZE=629145600
+TARGET_SUPER_PARTITION_SIZE=11140071424
+TARGET_QTI_DYNAMIC_PARTITIONS_SIZE=11135877120
+TARGET_SUPER_GROUP_NAME="qti_dynamic_partitions" # VERIFY via `lpdump` on super.img from X806BXXS9EZA3
 
-# SEC Product Feature (VERIFY against stock SM-X806B floating_feature.xml)
+# SEC Product Feature (LCD/MDNIE verified from stock gts8p vendor/etc/floating_feature.xml)
 TARGET_AUDIO_CONFIG_RECORDALIVE_LIB_VERSION="08020"
 TARGET_AUDIO_SUPPORT_ACH_RINGTONE=false
 TARGET_AUDIO_SUPPORT_DUAL_SPEAKER=true
@@ -39,27 +36,27 @@ TARGET_CAMERA_SUPPORT_CAMERAX_EXTENSION=true
 TARGET_CAMERA_SUPPORT_CUTOUT_PROTECTION=false
 TARGET_CAMERA_SUPPORT_MASS_APP_FLAVOR=false
 TARGET_CAMERA_SUPPORT_SDK_SERVICE=true
-TARGET_COMMON_CONFIG_MDNIE_MODE="65303" # VERIFY
+TARGET_COMMON_CONFIG_MDNIE_MODE="0"
 TARGET_COMMON_SUPPORT_DYN_RESOLUTION_CONTROL=false
 TARGET_COMMON_SUPPORT_EMBEDDED_SIM=false # VERIFY whether your SM-X806B variant uses eSIM
 TARGET_COMMON_SUPPORT_HDR_EFFECT=true
 TARGET_DVFSAPP_CONFIG_DVFS_POLICY_FILENAME="dvfs_policy_sm8450_xx"
-TARGET_DVFSAPP_CONFIG_SSRM_POLICY_FILENAME="siop_gts8p_sm8450" # VERIFY filename in stock vendor/etc
+TARGET_DVFSAPP_CONFIG_SSRM_POLICY_FILENAME="siop_gts8p_sm8450" # VERIFY filename in system/etc from X806BXXS9EZA3
 TARGET_FINGERPRINT_CONFIG_SENSOR="google_touch_display_optical" # Tab S8+ uses optical in-display FP
-TARGET_LCD_CONFIG_COLOR_WEAKNESS_SOLUTION="3" # VERIFY
-TARGET_LCD_CONFIG_CONTROL_AUTO_BRIGHTNESS="5" # VERIFY
+TARGET_LCD_CONFIG_COLOR_WEAKNESS_SOLUTION="3" # VERIFY in system floating_feature.xml
+TARGET_LCD_CONFIG_CONTROL_AUTO_BRIGHTNESS="3"
 TARGET_LCD_CONFIG_HFR_DEFAULT_REFRESH_RATE="120"
-TARGET_LCD_CONFIG_HFR_MODE="2" # VERIFY (2 = high/adaptive 60/120Hz, 3 = LTPO)
-TARGET_LCD_CONFIG_HFR_SUPPORTED_REFRESH_RATE="60,120" # VERIFY
+TARGET_LCD_CONFIG_HFR_MODE="1"
+TARGET_LCD_CONFIG_HFR_SUPPORTED_REFRESH_RATE="60,120"
 TARGET_LCD_CONFIG_HFR_SUPPORTED_REFRESH_RATE_NS="60"
 TARGET_LCD_CONFIG_SEAMLESS_BRT="none"
 TARGET_LCD_CONFIG_SEAMLESS_LUX="none"
 TARGET_LCD_SUPPORT_MDNIE_HW=true
-TARGET_RIL_FEATURES="onebinary" # VERIFY against stock SM-X806B floating_feature.xml
+TARGET_RIL_FEATURES="onebinary" # VERIFY in system floating_feature.xml
 TARGET_RIL_SIM_CONFIG_MULTISIM_TRAYCOUNT="1"
 TARGET_RIL_SUPPORT_WATERPROOF_SIM_TRAY_MSG=false
-TARGET_SECURITY_CONFIG_ESE_CHIP_VENDOR="NXP" # VERIFY
-TARGET_SECURITY_CONFIG_ESE_COS_NAME="JCOP6.2U" # VERIFY
+TARGET_SECURITY_CONFIG_ESE_CHIP_VENDOR="NXP" # VERIFY in system floating_feature.xml
+TARGET_SECURITY_CONFIG_ESE_COS_NAME="JCOP6.2U" # VERIFY in system floating_feature.xml
 TARGET_SECURITY_SUPPORT_ESEK=false
 TARGET_WLAN_CONFIG_CPU_CSTATE_DISABLE_THRESHOLD="100"
 TARGET_WLAN_CONFIG_DATA_ACTIVITY_AFFINITY_BOOSTER_THRESHOLD="150"
