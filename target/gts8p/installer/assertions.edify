@@ -1,0 +1,4 @@
+# Bootloader minimum version assertions for SM-X806B (gts8p).
+# Replace the placeholder bootloader string once your base SM-X806B firmware version is finalized.
+# Example:
+# is_substring("X806BXX", getprop("ro.boot.bootloader")) && verify_no_downgrade(getprop("ro.boot.bootloader"), "X806BXXSXXXX") && abort("E3003: Please update your SM-X806B firmware first.");
